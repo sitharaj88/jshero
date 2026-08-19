@@ -26,9 +26,15 @@
   --color-fill-1: rgba(255, 255, 255, 0.05);
   --color-fill-2: rgba(255, 255, 255, 0.09);
 
-  /* code surfaces — intentionally dark in BOTH themes (editor chrome) */
+  /* code surfaces — follow the site theme (dark defaults; light overrides below) */
   --color-code-bg: #0b0e16;
   --color-code-ink: #d6deeb;
+
+  /* code window chrome (titlebar, shadows) */
+  --code-shadow: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 16px 40px -28px rgba(0, 0, 0, 0.8);
+  --code-chrome-line: rgba(255, 255, 255, 0.08);
+  --code-chrome-bg: rgba(255, 255, 255, 0.025);
+  --code-chrome-ink: #8b94a8;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), "Cascadia Code", "Fira Code", ui-monospace, "SF Mono", Menlo, monospace;
@@ -87,6 +93,14 @@ html[data-theme="light"] {
   --color-ink: #161d2e;
   --color-dim: #46516b;
   --color-faint: #6c7690;
+
+  /* code surfaces — GitHub-docs-style light palette */
+  --color-code-bg: #f6f8fa;
+  --color-code-ink: #1f2328;
+  --code-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 8px 24px -18px rgba(15, 23, 42, 0.35);
+  --code-chrome-line: rgba(15, 23, 42, 0.1);
+  --code-chrome-bg: #eef1f5;
+  --code-chrome-ink: #57606a;
 
   --color-js: #ca8a04;
   --color-js-deep: #8a6203;
@@ -251,12 +265,32 @@ body {
   line-height: 1.4;
 }
 
-/* ---------- token colors (code) — dark editor palette, fixed in both themes ---------- */
-.tk-kw { color: #c792ea; }
-.tk-fn { color: #82aaff; }
-.tk-str { color: #c3e88d; }
-.tk-num { color: #f78c6c; }
-.tk-cm { color: #59637a; font-style: italic; }
+/* ---------- token colors (code) — themed via vars ---------- */
+:root {
+  --tk-kw: #c792ea;
+  --tk-fn: #82aaff;
+  --tk-str: #c3e88d;
+  --tk-num: #f78c6c;
+  --tk-cm: #59637a;
+}
+html[data-theme="light"] {
+  --tk-kw: #7c3aed;
+  --tk-fn: #1d4ed8;
+  --tk-str: #15803d;
+  --tk-num: #c2410c;
+  --tk-cm: #6e7781;
+}
+.tk-kw { color: var(--tk-kw); }
+.tk-fn { color: var(--tk-fn); }
+.tk-str { color: var(--tk-str); }
+.tk-num { color: var(--tk-num); }
+.tk-cm { color: var(--tk-cm); font-style: italic; }
+
+/* autocomplete hint colors — same palette as tokens */
+.hint-kw { color: var(--tk-kw); }
+.hint-fn { color: var(--tk-fn); }
+.hint-str { color: var(--tk-str); }
+.hint-num { color: var(--tk-num); }
 
 /* ---------- code window chrome ---------- */
 .code-window {
@@ -264,16 +298,16 @@ body {
   border-radius: 0.875rem;
   background: var(--color-code-bg);
   overflow: hidden;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 16px 40px -28px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--code-shadow);
 }
 .code-titlebar {
   display: flex; align-items: center; gap: 0.6rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid var(--code-chrome-line);
+  background: var(--code-chrome-bg);
   padding: 0.55rem 0.9rem;
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: #8b94a8;
+  color: var(--code-chrome-ink);
 }
 .code-dot { width: 0.65rem; height: 0.65rem; border-radius: 999px; }
 .code-dot-r { background: #ff5f57; } .code-dot-y { background: #febc2e; } .code-dot-g { background: #28c840; }

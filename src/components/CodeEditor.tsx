@@ -7,12 +7,12 @@ import { highlightJS } from "@/lib/highlight";
 import { getSuggestions, type Suggest } from "@/lib/autocomplete";
 
 const HINT_STYLE: Record<Suggest["hint"], string> = {
-  kw: "text-[#c792ea]",
-  global: "text-[#82aaff]",
-  method: "text-[#82aaff]",
-  prop: "text-[#f78c6c]",
-  snippet: "text-[#c3e88d]",
-  doc: "text-[#d6deeb]",
+  kw: "hint-kw",
+  global: "hint-fn",
+  method: "hint-fn",
+  prop: "hint-num",
+  snippet: "hint-str",
+  doc: "text-dim",
 };
 
 const HINT_TAG: Record<Suggest["hint"], string> = {
