@@ -7,6 +7,7 @@ import LessonMeta from "@/components/LessonMeta";
 import Reveal from "@/components/Reveal";
 import Link from "next/link";
 import { flatten, findLesson, getTrack, CORE_RUNNABLES, ENGINE_RUNNABLES } from "@/content";
+import { hydrateDiagrams } from "@/lib/diagrams";
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -140,7 +141,7 @@ export default async function LessonPage({
               />
             </div>
             <div className="divider mt-6 mb-2" />
-            <LessonBody html={lesson.html} runnables={runnables} />
+            <LessonBody html={hydrateDiagrams(lesson.html)} runnables={runnables} />
           </article>
           <LessonSchema trackId={trackId} lesson={lesson} index={index} total={total} />
         </Reveal>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" role="img" aria-labelledby="t d">
+  <title id="t">The V8 execution pipeline</title>
+  <desc id="d">Source code is parsed into an AST, compiled to Ignition bytecode and interpreted. Hot functions tier up through Maglev to TurboFan machine code, which the CPU executes. A failed guard causes a deopt back to Ignition.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#8a93a6"/>
+    </marker>
+    <marker id="ah-hot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#8a6203"/>
+    </marker>
+    <marker id="ah-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#b3364f"/>
+    </marker>
+  </defs>
+
+  <!-- flow arrow under both tiers -->
+  <path d="M700 93 V156" fill="none" stroke="#8a6203" stroke-width="1.5" marker-end="url(#ah-hot)"/>
+
+  <!-- main row: stage boxes -->
+  <rect x="20" y="160" width="120" height="60" rx="8" fill="#ffffff" stroke="#c9cfdd"/>
+  <text x="80" y="186" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#161d2e">Source</text>
+  <text x="80" y="204" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">.js / .mjs</text>
+
+  <rect x="190" y="160" width="120" height="60" rx="8" fill="#ffffff" stroke="#c9cfdd"/>
+  <text x="250" y="186" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#161d2e">Parser</text>
+  <text x="250" y="204" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">tokens → AST</text>
+
+  <rect x="360" y="160" width="140" height="60" rx="8" fill="#ffffff" stroke="#c9cfdd"/>
+  <text x="430" y="186" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#161d2e">Ignition</text>
+  <text x="430" y="204" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">bytecode · feedback</text>
+
+  <rect x="560" y="160" width="120" height="60" rx="8" fill="#ffffff" stroke="#c9cfdd"/>
+  <text x="620" y="186" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#161d2e">CPU</text>
+  <text x="620" y="204" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">executes code</text>
+
+  <!-- optimizing tiers -->
+  <rect x="360" y="33" width="140" height="60" rx="8" fill="#fdf6d8" stroke="#ca8a04"/>
+  <text x="430" y="59" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#8a6203">Maglev</text>
+  <text x="430" y="77" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">mid tier</text>
+
+  <rect x="560" y="33" width="140" height="60" rx="8" fill="#fdf6d8" stroke="#ca8a04"/>
+  <text x="630" y="59" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#8a6203">TurboFan</text>
+  <text x="630" y="77" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">top optimizer</text>
+
+  <!-- main flow arrows -->
+  <path d="M140 190 H186" fill="none" stroke="#8a93a6" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M310 190 H356" fill="none" stroke="#8a93a6" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M500 190 H556" fill="none" stroke="#8a93a6" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M398 158 V96" fill="none" stroke="#8a6203" stroke-width="1.5" marker-end="url(#ah-hot)"/>
+  <path d="M500 63 H556" fill="none" stroke="#8a6203" stroke-width="1.5" marker-end="url(#ah-hot)"/>
+  <path d="M630 93 V156" fill="none" stroke="#8a6203" stroke-width="1.5" marker-end="url(#ah-hot)"/>
+
+  <!-- deopt loop -->
+  <path d="M630 96 H466 V93" fill="none" stroke="#b3364f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah-bad)"/>
+  <text x="548" y="112" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" fill="#b3364f">deopt — assumption broken</text>
+
+  <!-- labels -->
+  <text x="345" y="130" text-anchor="end" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" fill="#8a6203">hot + feedback</text>
+  <text x="662" y="128" text-anchor="start" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" fill="#8a6203">machine code</text>
+</svg>

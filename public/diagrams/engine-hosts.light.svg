@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="t d">
+  <title id="t">The same V8 engine inside a browser and inside Node.js</title>
+  <desc id="d">In the browser, V8 sits beside Web APIs such as the DOM, fetch and setTimeout; the event loop runs a task, drains all microtasks, then maybe renders. In Node.js, V8 sits beside libuv with timers, poll and check phases plus a thread pool; a nextTick queue runs before promise microtasks, and there is no render step.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#8a93a6"/>
+    </marker>
+  </defs>
+
+  <!-- ===== browser column ===== -->
+  <rect x="14" y="14" width="372" height="372" rx="14" fill="#ffffff" stroke="#d4d9e4"/>
+  <text x="200" y="42" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="700" fill="#161d2e">🌐 Browser — Chrome, Edge</text>
+
+  <rect x="34" y="60" width="152" height="120" rx="8" fill="#fdf6d8" stroke="#ca8a04"/>
+  <text x="110" y="94" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#8a6203">V8</text>
+  <text x="110" y="114" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">call stack · heap</text>
+  <text x="110" y="132" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">execution contexts</text>
+  <text x="110" y="150" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">closures · prototypes</text>
+
+  <rect x="214" y="60" width="152" height="120" rx="8" fill="#f4f6fa" stroke="#c2c9d8"/>
+  <text x="290" y="84" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#161d2e">Web APIs</text>
+  <text x="290" y="102" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">DOM · fetch</text>
+  <text x="290" y="120" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">setTimeout · events</text>
+  <text x="290" y="152" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">async work happens</text>
+  <text x="290" y="168" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">here, off-thread</text>
+  <path d="M186 120 H210" fill="none" stroke="#8a93a6" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="34" y="204" width="332" height="48" rx="8" fill="#f4f6fa" stroke="#c2c9d8"/>
+  <text x="200" y="224" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">microtasks: promises · MutationObserver</text>
+  <text x="200" y="240" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">macrotasks: setTimeout · DOM events</text>
+
+  <rect x="34" y="268" width="332" height="48" rx="8" fill="#f4f6fa" stroke="#c2c9d8"/>
+  <text x="200" y="288" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#161d2e">Render</text>
+  <text x="200" y="306" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">style → layout → paint · rAF runs before paint</text>
+
+  <text x="200" y="348" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" fill="#8a93a6">loop: task → drain ALL microtasks → maybe render → repeat</text>
+
+  <!-- ===== node column ===== -->
+  <rect x="414" y="14" width="372" height="372" rx="14" fill="#ffffff" stroke="#d4d9e4"/>
+  <text x="600" y="42" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="700" fill="#161d2e">🟩 Node.js / Deno</text>
+
+  <rect x="434" y="60" width="152" height="120" rx="8" fill="#fdf6d8" stroke="#ca8a04"/>
+  <text x="510" y="94" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#8a6203">V8</text>
+  <text x="510" y="114" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">call stack · heap</text>
+  <text x="510" y="132" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">execution contexts</text>
+  <text x="510" y="150" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">closures · prototypes</text>
+
+  <rect x="614" y="60" width="152" height="120" rx="8" fill="#f4f6fa" stroke="#c2c9d8"/>
+  <text x="690" y="84" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#161d2e">libuv</text>
+  <text x="690" y="102" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">event loop phases:</text>
+  <text x="690" y="120" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">timers → poll (I/O)</text>
+  <text x="690" y="138" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">check (setImmediate)</text>
+  <text x="690" y="156" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">+ thread pool (fs, dns)</text>
+  <path d="M586 120 H610" fill="none" stroke="#8a93a6" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="434" y="204" width="332" height="48" rx="8" fill="#f4f6fa" stroke="#c2c9d8"/>
+  <text x="600" y="224" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">nextTick queue — runs FIRST, before promises</text>
+  <text x="600" y="240" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">microtasks: promises</text>
+
+  <rect x="434" y="268" width="332" height="48" rx="8" fill="#f4f6fa" stroke="#c2c9d8"/>
+  <text x="600" y="288" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#161d2e">No render step</text>
+  <text x="600" y="306" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#46516b">the loop exits when the work runs out</text>
+
+  <text x="600" y="348" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" fill="#8a93a6">loop: phase → nextTicks → microtasks → next phase</text>
+</svg>

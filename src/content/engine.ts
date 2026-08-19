@@ -35,6 +35,12 @@ export const ENGINE_MODULES: Module[] = [
 <tr><td>5. Optimize</td><td>Hot functions → TurboFan/Maglev machine code</td><td>blazing</td></tr>
 </table>
 
+<p>The whole journey on one map — note the <em>deopt</em> escape hatch, the dashed red arrow. It reappears at the bottom of this lesson:</p>
+
+<div class="diagram" data-diagram="engine-pipeline" data-alt="Diagram of the V8 execution pipeline: source code is parsed into an AST, compiled to Ignition bytecode and interpreted; hot functions tier up through Maglev to TurboFan machine code which the CPU executes; a failed guard triggers a deopt back to Ignition.">
+<p class="dg-cap">Every function starts interpreted (bottom path); the hot ones climb to Maglev then TurboFan (top path); a broken assumption sends them back down — a <em>deopt</em>.</p>
+</div>
+
 <p>JavaScript is <strong>JIT-compiled</strong>: it starts executing quickly (interpreted), watches which code runs hot, then recompiles that hot code into highly-optimized machine code — using <em>assumptions gathered at runtime</em>.</p>
 
 ${run(`// You can FEEL the tiers with timing.
@@ -762,6 +768,13 @@ console.log('script done (blocked ~300ms)');`)}
         minutes: 12,
         html: `
 <p>The event loop isn't trivia — it decides UI smoothness, request ordering, and framework behavior.</p>
+
+<h2>Same engine, two garages</h2>
+<p>The engine — V8 — is identical in both hosts. What changes is everything <em>around</em> it: the browser adds Web APIs and a render step; Node adds libuv's thread pool, its own timer/poll phases, and <code>nextTick</code> — a queue that beats even promises.</p>
+
+<div class="diagram" data-diagram="engine-hosts" data-alt="Diagram comparing how the same V8 engine is hosted in a browser versus Node.js. The browser pairs V8 with Web APIs (DOM, fetch, setTimeout) and a render step; Node.js pairs V8 with libuv event loop phases, a nextTick queue that runs before promise microtasks, and no render step.">
+<p class="dg-cap">V8 (gold) never changes — the host around it does. Browsers paint between tasks; Node runs I/O phases and drains <code>nextTick</code> before promises.</p>
+</div>
 
 <h2>Chunking long work</h2>
 ${run(`// Bad: 400ms of sync work = frozen UI (no paint can happen).
