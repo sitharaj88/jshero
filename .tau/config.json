@@ -1,0 +1,28 @@
+{
+  "permissions": [
+    {
+      "tool": "bash",
+      "specifier": "cat *",
+      "action": "allow",
+      "scope": "project"
+    },
+    {
+      "tool": "bash",
+      "specifier": "find *",
+      "action": "allow",
+      "scope": "project"
+    },
+    {
+      "tool": "bash",
+      "specifier": "ls *",
+      "action": "allow",
+      "scope": "project"
+    },
+    {
+      "tool": "bash",
+      "specifier": "grep *",
+      "action": "allow",
+      "scope": "project"
+    }
+  ]
+}
