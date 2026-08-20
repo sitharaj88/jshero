@@ -88,16 +88,23 @@ export function createRunner() {
 
     const emit = () => onUpdate({ lines: [...lines], error, line: errLine });
 
-    // late-output watcher: keep console in sync with timer/promise logs
+    // late-output watcher: keep console in sync with timer/promise logs.
+    // Stays alive while output keeps arriving (extended 12s at a time),
+    // so long timers (e.g. setTimeout(..., 15000)) are not dropped.
     let lastCount = -1;
-    let ticks = 0;
+    const WATCH_WINDOW_TICKS = 60; // 60 × 200ms = 12s extension window
+    let ticks = WATCH_WINDOW_TICKS;
     const watcher = window.setInterval(() => {
-      ticks++;
+      ticks--;
       if (lines.length !== lastCount) {
         lastCount = lines.length;
+        ticks = WATCH_WINDOW_TICKS; // new output → extend the window
         emit();
       }
-      if (ticks > 60) window.clearInterval(watcher); // ~12s cap
+      if (ticks <= 0) {
+        window.clearInterval(watcher);
+        window.clearInterval(quiet); // nothing new for 12s — stop both
+      }
     }, 200);
     const quiet = window.setInterval(() => {
       if (lines.length === lastCount && ticks > 10) {

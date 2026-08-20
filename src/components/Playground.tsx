@@ -111,7 +111,9 @@ export default function Playground() {
     const sharedCode = params.get("code");
     let saved: string | null = null;
     try { saved = localStorage.getItem(STORAGE); } catch { /* private */ }
-    const initial = sharedCode ? decodeURIComponent(sharedCode) : (saved || DEFAULT);
+    // NOTE: URLSearchParams.get() already percent-decodes — do NOT decode again,
+    // or shared code containing '%' throws URIError (double decode).
+    const initial = sharedCode ?? saved ?? DEFAULT;
     const t = window.setTimeout(() => setCode(initial), 0);
     return () => window.clearTimeout(t);
   }, []);

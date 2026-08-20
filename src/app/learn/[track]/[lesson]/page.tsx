@@ -47,12 +47,15 @@ function LessonSchema({
     interactionStatistic: {
       "@type": "InteractionCounter",
       interactionType: "https://schema.org/CompleteAction",
+      userInteractionCount: 0,
     },
   };
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(json).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }

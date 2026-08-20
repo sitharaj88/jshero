@@ -93,12 +93,13 @@ export default function SearchPalette() {
     <>
       <button
         onClick={() => setOpen(true)}
-        aria-label="Search (Ctrl+K)"
-        className="hidden items-center gap-2 rounded-lg border border-line bg-fill-1 px-3 py-2 text-[0.82rem] text-faint transition-colors hover:border-line-strong hover:text-dim md:flex"
+        aria-label="Search lessons and topics"
+        title="Search (⌘K)"
+        className="flex h-10 items-center gap-2 rounded-lg border border-line bg-fill-1 px-3 py-2 text-[0.82rem] text-faint transition-colors hover:border-line-strong hover:text-dim md:text-[0.82rem]"
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-        Search
-        <kbd className="rounded border border-line bg-fill-2 px-1.5 py-0.5 font-mono text-[0.66rem]">⌘K</kbd>
+        <span className="hidden md:inline">Search</span>
+        <kbd className="hidden rounded border border-line bg-fill-2 px-1.5 py-0.5 font-mono text-[0.66rem] md:inline">⌘K</kbd>
       </button>
 
       {open && (

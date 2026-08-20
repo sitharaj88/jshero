@@ -93,7 +93,7 @@ export default function Quiz({
         recordQuiz(activeId, score, order.length);
         setTick((t) => t + 1);
       }
-      if ((score + 0) / order.length >= 0.8) confetti(100);
+      if (score / order.length >= 0.8) confetti(100);
     }
   };
 

@@ -44,7 +44,9 @@ export function useProgress() {
     const p = read();
     if (done) p[id] = Date.now();
     else delete p[id];
-    localStorage.setItem(KEY, JSON.stringify(p));
+    try {
+      localStorage.setItem(KEY, JSON.stringify(p));
+    } catch { /* quota exceeded / private mode — keep in-memory value */ }
     notify();
   }, []);
   const count = Object.keys(map).length;
