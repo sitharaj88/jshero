@@ -77,59 +77,75 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <header className="mx-auto grid w-[min(1180px,92vw)] items-center gap-14 pb-24 pt-16 lg:grid-cols-[1.05fr_.95fr]">
-        <div>
-          <span className="kicker">Free · Interactive · Deep</span>
-          <h1 className="mt-4 text-[clamp(2.5rem,5.5vw,4rem)] font-bold leading-[1.08] tracking-[-0.03em]">
-            Learn JavaScript
-            <br />
-            <span className="text-grad">from zero to engine.</span>
-            <span className="ml-1.5 inline-block h-[0.95em] w-[3px] animate-blink bg-js align-baseline" />
-          </h1>
-          <p className="mt-6 max-w-[540px] text-[1.13rem] leading-relaxed text-dim">
-            Two full tracks: master every fundamental, then go where few developers
-            go — inside the engine itself. Tiers, shapes, queues, collectors. All
-            runnable in your browser.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/learn/core/welcome" className="btn btn-primary">
-              Start the Core Track
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </Link>
-            <Link href="/learn/engine" className="btn btn-secondary">
-              Explore the Engine Track
-            </Link>
+      <header className="relative overflow-x-clip">
+        <div className="hero-grid" aria-hidden />
+        <div className="relative mx-auto grid w-[min(1180px,92vw)] items-center gap-14 pb-24 pt-14 sm:pt-20 lg:grid-cols-[1.05fr_.95fr]">
+          <div className="min-w-0 animate-fade-up">
+            <span className="pill">
+              <span className="pill-dot" aria-hidden />
+              Free · Interactive · Deep
+            </span>
+            <h1 className="mt-6 text-[clamp(2.4rem,4.9vw,3.7rem)] font-bold leading-[1.06] tracking-[-0.035em]">
+              Learn JavaScript
+              <br />
+              <span className="text-grad">from zero to </span>
+              <span className="whitespace-nowrap">
+                <span className="text-grad">engine.</span>
+                <span className="ml-1.5 inline-block h-[0.9em] w-[3px] translate-y-[0.08em] animate-blink rounded-full bg-js align-baseline" aria-hidden />
+              </span>
+            </h1>
+            <p className="mt-6 max-w-[540px] text-[1.13rem] leading-relaxed text-dim">
+              Two full tracks: master every fundamental, then go where few developers
+              go — inside the engine itself. Tiers, shapes, queues, collectors. All
+              runnable in your browser.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/learn/core/welcome" className="btn btn-primary btn-lg">
+                Start the Core Track
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </Link>
+              <Link href="/learn/engine" className="btn btn-secondary btn-lg">
+                Explore the Engine Track
+              </Link>
+            </div>
+            <dl className="stat-strip mt-12">
+              {[
+                ["2", "deep tracks"],
+                [String(allLessons), "interactive lessons"],
+                ["170+", "runnable examples"],
+                ["104", "quiz questions"],
+              ].map(([b, s]) => (
+                <div key={s} className="stat">
+                  <dt className="sr-only">{s}</dt>
+                  <dd>
+                    <b className="block text-[1.7rem] font-bold leading-none tracking-tight text-ink tabular-nums">{b}</b>
+                    <span className="mt-1.5 block text-[0.8rem] text-faint">{s}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="mt-12 flex flex-wrap gap-x-12 gap-y-5">
-            {[
-              ["2", "deep tracks"],
-              [String(allLessons), "interactive lessons"],
-              ["170+", "runnable examples"],
-              ["104", "quiz questions"],
-            ].map(([b, s]) => (
-              <div key={s}>
-                <b className="block text-[1.65rem] font-bold tracking-tight text-ink">{b}</b>
-                <span className="text-[0.82rem] text-faint">{s}</span>
-              </div>
-            ))}
-          </div>
-        </div>
 
-        <Reveal delay={120} className="overflow-hidden rounded-2xl border border-line shadow-2xl">
-          <div className="code-titlebar">
-            <span className="code-dot code-dot-r" />
-            <span className="code-dot code-dot-y" />
-            <span className="code-dot code-dot-g" />
-            <span className="ml-2">hello.js</span>
-          </div>
-          <pre className="code-surface overflow-x-auto p-6 font-mono text-[0.88rem] leading-[1.8] text-code-ink">
-            <code dangerouslySetInnerHTML={{ __html: HERO_CODE }} />
-          </pre>
-          <div className="flex items-center gap-2 border-t border-line bg-mint/[0.04] px-6 py-3 font-mono text-[0.8rem] text-mint">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
-            engine-aware — every lesson runs like this
-          </div>
-        </Reveal>
+          <Reveal delay={120} className="hero-window min-w-0">
+            <div className="hero-window-glow" aria-hidden />
+            <div className="relative overflow-hidden rounded-2xl border border-line-strong bg-code-bg shadow-2xl">
+              <div className="code-titlebar">
+                <span className="code-dot code-dot-r" />
+                <span className="code-dot code-dot-y" />
+                <span className="code-dot code-dot-g" />
+                <span className="ml-2">hello.js</span>
+                <Link href="/playground" className="ml-auto rounded-md border border-line px-2 py-0.5 text-[0.68rem] text-faint transition-colors hover:border-line-strong hover:text-ink">▶ Try it</Link>
+              </div>
+              <pre className="code-surface overflow-x-auto p-6 font-mono text-[0.88rem] leading-[1.8] text-code-ink">
+                <code dangerouslySetInnerHTML={{ __html: HERO_CODE }} />
+              </pre>
+              <div className="flex items-center gap-2 border-t border-line bg-mint/[0.05] px-6 py-3 font-mono text-[0.8rem] text-mint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                engine-aware — every lesson runs like this
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </header>
 
       {/* PERSONAL: resume + achievements */}
@@ -200,7 +216,7 @@ export default function Home() {
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={i * 60}>
               <div className="card card-hover h-full p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-fill-1 text-dim">
+                <span className={`feature-icon feature-icon-${i % 3}`}>
                   <FeatureIcon name={f.icon} />
                 </span>
                 <h3 className="mt-4 font-semibold tracking-tight">{f.title}</h3>
@@ -216,7 +232,7 @@ export default function Home() {
         <div className="card relative overflow-hidden p-14 text-center">
           <div
             className="pointer-events-none absolute inset-0"
-            style={{ background: "radial-gradient(600px 240px at 50% -20%, rgba(245,217,10,0.07), transparent 70%)" }}
+            style={{ background: "radial-gradient(640px 280px at 50% -10%, color-mix(in srgb, var(--color-js) 14%, transparent), transparent 70%)" }}
           />
           <h2 className="relative text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-tight">
             Ready to write your first line?
